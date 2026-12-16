@@ -1,0 +1,87 @@
+// ============================================================================
+// Power BI DAX Measures for Loan_Default_Risk_Dashboard.pbix
+// Create a dedicated measures table (Home -> Enter Data -> name it "_Measures")
+// ============================================================================
+
+Total Loans =
+COUNTROWS(fact_loans)
+
+Total Defaults =
+SUM(fact_loans[is_default])
+
+Completed Loans =
+CALCULATE(
+    COUNTROWS(fact_loans),
+    fact_loans[loan_status] IN {"Fully Paid", "Charged Off"}
+)
+
+Default Rate % =
+DIVIDE([Total Defaults], [Total Loans], 0)
+
+Completed Default Rate % =
+DIVIDE([Total Defaults], [Completed Loans], 0)
+
+Total Funded Principal =
+SUM(fact_loans[loan_amount])
+
+Defaulted Principal =
+CALCULATE(
+    SUM(fact_loans[loan_amount]),
+    fact_loans[is_default] = 1
+)
+
+Principal Loss Rate % =
+DIVIDE([Defaulted Principal], [Total Funded Principal], 0)
+
+Avg Loan Amount =
+AVERAGE(fact_loans[loan_amount])
+
+Avg Interest Rate % =
+DIVIDE(AVERAGE(fact_loans[interest_rate]), 100, 0)
+
+Avg DTI % =
+DIVIDE(AVERAGE(fact_loans[dti]), 100, 0)
+
+Portfolio Share % =
+DIVIDE(
+    [Total Loans],
+    CALCULATE([Total Loans], ALL(fact_loans)),
+    0
+)
+
+High Risk Share % =
+DIVIDE(
+    CALCULATE([Total Loans], dim_risk_band[risk_band] = "High Risk"),
+    [Total Loans],
+    0
+)
+
+// Requires dim_date marked as Date Table using dim_date[full_date]
+Prev Month Default Rate % =
+CALCULATE(
+    [Default Rate %],
+    DATEADD(dim_date[full_date], -1, MONTH)
+)
+
+MoM Default Rate Change (pp) =
+VAR CurrentRate = [Default Rate %]
+VAR PriorRate = [Prev Month Default Rate %]
+RETURN
+IF(
+    NOT ISBLANK(PriorRate),
+    (CurrentRate - PriorRate) * 100,
+    BLANK()
+)
+
+// Optional calculated column in dim_date to enforce chronological sorting:
+// YearMonthSort = dim_date[year] * 100 + dim_date[month_num]
+// Optional calculated column in dim_borrower to sort Income Band cleanly:
+// IncomeBandOrder =
+// SWITCH(
+//     dim_borrower[income_band],
+//     "Low (<40k)", 1,
+//     "Lower-Middle (40k-75k)", 2,
+//     "Upper-Middle (75k-120k)", 3,
+//     "High (>=120k)", 4,
+//     99
+// )

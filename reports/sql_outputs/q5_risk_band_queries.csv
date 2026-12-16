@@ -1,0 +1,5 @@
+risk_tier_order,risk_band,score_rule,loan_count,portfolio_share_pct,default_count,default_rate_pct,avg_risk_score,total_funded_amount,portfolio_action_flag
+1,Low Risk,Composite Risk Score < 28,1648,32.96,117,7.1,18.78,27774579.0,Normal Appetite
+2,Moderate Risk,Composite Risk Score 28-47,1654,33.08,214,12.94,37.19,26636333.0,Normal Appetite
+3,Elevated Risk,Composite Risk Score 48-67,1046,20.92,192,18.36,55.5,16510809.0,Enhanced Underwriting
+4,High Risk,Composite Risk Score >= 68,652,13.04,214,32.82,80.36,10238428.0,Critical Monitoring

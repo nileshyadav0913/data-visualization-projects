@@ -1,0 +1,5 @@
+risk_band_key,risk_band,risk_tier_order,score_rule,recommended_action
+1,Low Risk,1,Composite Risk Score < 28,Standard automated approval & prime pricing
+2,Moderate Risk,2,Composite Risk Score 28-47,Standard underwriting & routine portfolio tracking
+3,Elevated Risk,3,Composite Risk Score 48-67,Income verification & DTI stress-check required
+4,High Risk,4,Composite Risk Score >= 68,"Senior credit review, lower exposure limit, or decline"

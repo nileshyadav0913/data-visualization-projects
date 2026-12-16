@@ -1,0 +1,16 @@
+issue,rule_applied,rows_affected
+Duplicate borrower_id rows,Keep first occurrence per borrower_id and remove exact duplicates,25
+Inconsistent region casing/whitespace,Trim whitespace and convert region to Title Case,60
+Inconsistent home_ownership text and OTHER category,"Trim, uppercase, and map non-standard OTHER values to RENT mode",90
+Missing annual_income (NaN/blank),"Impute with median annual_income by (region, home_ownership) and set income_imputed_flag=1",210
+Invalid non-positive annual_income (<= 0),"Replace <=0 income with median annual_income by (region, home_ownership) and flag",25
+Duplicate loan_id rows,Keep first occurrence per loan_id and remove exact duplicates,45
+Inconsistent grade casing/whitespace,Trim whitespace and uppercase grade codes (A-G),80
+Inconsistent loan purpose formatting,"Trim whitespace, lowercase, and replace spaces with underscores",110
+Inconsistent loan_status codes (default/CO/FP/PAID/CURR/whitespace),"Map all status variants to canonical {Fully Paid, Charged Off, Current, Late}",420
+Non-ISO issue_date formats (YYYY/MM/DD or DD-MM-YYYY),Parse multi-format dates and standardize to ISO YYYY-MM-DD,90
+Negative loan_amount values,"Convert negative amounts via abs() bounded to [1000, 40000] and flag outlier",8
+Zero loan_amount values,Impute zero loan_amount with median loan_amount by grade and flag outlier,5
+"Extreme loan_amount outliers (> $50,000)","Cap extreme loan amounts at $40,000 policy ceiling and set amount_outlier_flag=1",22
+Missing or out-of-range interest_rate (<4% or >35%),Impute invalid interest rates using median interest_rate by grade,20
+Out-of-range DTI (<0% or >50%),Impute out-of-range DTI values with median DTI by grade,20

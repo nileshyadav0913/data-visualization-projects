@@ -1,0 +1,8 @@
+purpose,loan_count,default_count,default_rate_pct,total_funded_amount,defaulted_principal
+small_business,413,81,19.61,6795900.0,1306800.0
+medical,314,56,17.83,5074000.0,902400.0
+debt_consolidation,2060,303,14.71,33722850.0,4823300.0
+credit_card,1038,144,13.87,16621126.0,2232400.0
+education,254,35,13.78,3981514.0,557300.0
+home_improvement,634,82,12.93,10325722.0,1228800.0
+auto,287,36,12.54,4639037.0,580600.0

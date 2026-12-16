@@ -1,0 +1,7 @@
+test_case,status,details
+T1_no_duplicate_keys,PASS,All 6 primary/business key columns are 100% unique
+T2_no_missing_required_fields,PASS,"Zero missing values across 5 cleaned tables (121,442 cells)"
+T3_valid_value_ranges,PASS,"All numeric ranges, status codes, and risk scores satisfy policy constraints"
+T4_python_equals_sql_totals,PASS,"Reconciled loans=5000, defaults=737, funded=$81,160,149.00 across Python, SQLite, and KPIs"
+T5_referential_integrity,PASS,100% of fact_loans rows resolve cleanly to all 4 dimension tables
+T6_segment_default_reconciliation,PASS,"Grade, Income Band, and Purpose default counts & rates match 100% between Python and SQL"

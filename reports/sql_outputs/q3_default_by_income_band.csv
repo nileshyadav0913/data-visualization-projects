@@ -1,0 +1,5 @@
+income_band,loan_count,default_count,default_rate_pct,avg_annual_income,avg_dti_pct,defaulted_principal
+Low (<40k),355,62,17.46,33832.8,21.68,768800.0
+Lower-Middle (40k-75k),2167,322,14.86,58640.48,18.07,4651600.0
+Upper-Middle (75k-120k),1816,275,15.14,93413.65,16.99,4474900.0
+High (>=120k),662,78,11.78,152661.52,13.92,1736300.0
